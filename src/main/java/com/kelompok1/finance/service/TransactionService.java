@@ -1,0 +1,38 @@
+package com.kelompok1.finance.service;
+
+import com.kelompok1.finance.entity.Transaction;
+import com.kelompok1.finance.repository.TransactionRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+@Service
+public class TransactionService {
+
+    private final TransactionRepository transactionRepository;
+
+    public TransactionService(TransactionRepository transactionRepository) {
+        this.transactionRepository = transactionRepository;
+    }
+
+    // Mengambil riwayat transaksi khusus untuk 1 mahasiswa
+    public List<Transaction> getTransactionsByUserId(Long userId) {
+        return transactionRepository.findByUserId(userId);
+    }
+
+    // Menambah transaksi baru dengan Anotasi @Transactional (ACID)
+    @Transactional
+    public Transaction createTransaction(Transaction transaction) {
+        // Contoh Logika Bisnis: Validasi jumlah uang tidak boleh minus atau nol
+        if (transaction.getAmount().compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("Jumlah transaksi harus lebih besar dari 0");
+        }
+        
+        // Nanti di sini kita juga bisa tambahkan logika untuk mengecek
+        // apakah User ID dan Category ID yang dikirim benar-benar ada di database.
+
+        return transactionRepository.save(transaction);
+    }
+}
