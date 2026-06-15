@@ -1,0 +1,36 @@
+### 1. Bikin Kategori Baru (Opsional, karena sudah ada Seeder)
+POST http://localhost:8080/api/categories
+Content-Type: application/json
+
+{
+  "name": "Makan Siang",
+  "type": "EXPENSE"
+}
+
+### 2. Bikin Transaksi Baru (Pengeluaran)
+POST http://localhost:8080/api/transactions
+Content-Type: application/json
+
+{
+  "categoryId": 2, 
+  "amount": 25000.00,
+  "description": "Beli ayam geprek di sekitar kampus",
+  "transactionDate": "2026-06-14"
+}
+
+### 3. Bikin Transaksi Baru (Pemasukan untuk test matematika)
+POST http://localhost:8080/api/transactions
+Content-Type: application/json
+
+{
+  "categoryId": 1, 
+  "amount": 100000.00,
+  "description": "Transferan uang saku bulanan",
+  "transactionDate": "2026-06-15"
+}
+
+### 4. Cek Total Saldo
+GET http://localhost:8080/api/transactions/summary
+
+### 5. Cek Semua Riwayat Transaksi
+GET http://localhost:8080/api/transactions

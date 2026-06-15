@@ -1,5 +1,6 @@
 package com.kelompok1.finance.service;
 
+import com.kelompok1.finance.dto.DashboardSummaryDTO;
 import com.kelompok1.finance.entity.Transaction;
 import com.kelompok1.finance.repository.TransactionRepository;
 import org.springframework.stereotype.Service;
@@ -34,5 +35,19 @@ public class TransactionService {
         // apakah User ID dan Category ID yang dikirim benar-benar ada di database.
 
         return transactionRepository.save(transaction);
+    }
+
+    // Method untuk menghitung Saldo
+    public DashboardSummaryDTO getDashboardSummary(Long userId) {
+        BigDecimal totalIncome = transactionRepository.sumIncomeByUserId(userId);
+        BigDecimal totalExpense = transactionRepository.sumExpenseByUserId(userId);
+        BigDecimal currentBalance = totalIncome.subtract(totalExpense);
+
+        DashboardSummaryDTO summary = new DashboardSummaryDTO();
+        summary.setTotalIncome(totalIncome);
+        summary.setTotalExpense(totalExpense);
+        summary.setCurrentBalance(currentBalance);
+
+        return summary;
     }
 }
