@@ -34,15 +34,11 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@Valid @RequestBody LoginRequestDTO request) {
-        try {
-            // Minta tiket JWT dari Service
-            String token = userService.loginUser(request.getEmail(), request.getPassword());
+        // Minta tiket JWT dari Service
+        String token = userService.loginUser(request.getEmail(), request.getPassword());
             
             // Kembalikan token ke Frontend
-            return ResponseEntity.ok(new JwtResponseDTO(token));
-        } catch (RuntimeException e) {
-            // Jika email/password salah, kembalikan error 401 Unauthorized
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(e.getMessage());
-        }
+        return ResponseEntity.ok(new JwtResponseDTO(token));
     }
+        
 }

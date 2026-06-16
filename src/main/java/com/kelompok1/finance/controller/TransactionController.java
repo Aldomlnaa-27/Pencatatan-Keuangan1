@@ -1,8 +1,14 @@
 package com.kelompok1.finance.controller;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -11,6 +17,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.kelompok1.finance.dto.DashboardSummaryDTO;
@@ -22,6 +29,7 @@ import com.kelompok1.finance.entity.User;
 import com.kelompok1.finance.repository.CategoryRepository;
 import com.kelompok1.finance.repository.UserRepository;
 import com.kelompok1.finance.service.TransactionService;
+
 import jakarta.validation.Valid;
 
 @RestController
@@ -89,13 +97,21 @@ public class TransactionController {
     }
 
     @GetMapping
-    public ResponseEntity<List<TransactionResponseDTO>> getAllTransactions() {
-        // Ambil ID dari user yang sedang login
+    public ResponseEntity<Map<String, Object>> getAllTransactions(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+        
+        // 1. Ambil data user yang sedang login
         User currentUser = getAuthenticatedUser();
         
-        List<Transaction> transactions = transactionService.getTransactionsByUserId(currentUser.getId());
+        // 2. Buat instruksi Paginasi (Minta halaman ke-X, ukuran Y, urutkan dari yang terbaru)
+        Pageable paging = PageRequest.of(page, size, Sort.by("transactionDate").descending());
         
-        List<TransactionResponseDTO> responseDTOs = transactions.stream().map(tx -> {
+        // 3. Tarik data dari Service menggunakan instruksi Paginasi tadi
+        Page<Transaction> pageTuts = transactionService.getTransactionsByUserId(currentUser.getId(), paging);
+        
+        // 4. Ubah format dari Entity database ke DTO Frontend
+        List<TransactionResponseDTO> responseDTOs = pageTuts.getContent().stream().map(tx -> {
             TransactionResponseDTO dto = new TransactionResponseDTO();
             dto.setId(tx.getId());
             dto.setCategoryName(tx.getCategory().getName());
@@ -106,6 +122,13 @@ public class TransactionController {
             return dto;
         }).collect(Collectors.toList());
 
-        return ResponseEntity.ok(responseDTOs);
+        // 5. Bungkus data beserta metadata halamannya ke dalam Map
+        Map<String, Object> response = new HashMap<>();
+        response.put("transactions", responseDTOs);
+        response.put("currentPage", pageTuts.getNumber());
+        response.put("totalItems", pageTuts.getTotalElements());
+        response.put("totalPages", pageTuts.getTotalPages());
+
+        return ResponseEntity.ok(response);
     }
 }

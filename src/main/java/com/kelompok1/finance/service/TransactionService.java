@@ -1,13 +1,16 @@
 package com.kelompok1.finance.service;
 
-import com.kelompok1.finance.dto.DashboardSummaryDTO;
-import com.kelompok1.finance.entity.Transaction;
-import com.kelompok1.finance.repository.TransactionRepository;
+import java.math.BigDecimal;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.math.BigDecimal;
-import java.util.List;
+import com.kelompok1.finance.dto.DashboardSummaryDTO;
+import com.kelompok1.finance.entity.Transaction;
+import com.kelompok1.finance.repository.TransactionRepository;
+
 
 @Service
 public class TransactionService {
@@ -18,9 +21,9 @@ public class TransactionService {
         this.transactionRepository = transactionRepository;
     }
 
-    // Mengambil riwayat transaksi khusus untuk 1 mahasiswa
-    public List<Transaction> getTransactionsByUserId(Long userId) {
-        return transactionRepository.findByUserId(userId);
+    //   import org.springframework.data.domain.Page dan Pageable;
+    public Page<Transaction> getTransactionsByUserId(Long userId, Pageable pageable) {
+        return transactionRepository.findByUserId(userId, pageable);
     }
 
     // Menambah transaksi baru dengan Anotasi @Transactional (ACID)
