@@ -12,8 +12,7 @@ import java.math.BigDecimal;
 
 @Repository
 public interface TransactionRepository extends JpaRepository<Transaction, Long> {
-    
-    // UBAH BARIS INI: Dari List menjadi Page, dan tambahkan parameter Pageable
+
     Page<Transaction> findByUserId(Long userId, Pageable pageable);
 
     @Query("SELECT COALESCE(SUM(t.amount), 0) FROM Transaction t WHERE t.user.id = :userId AND t.category.type = 'INCOME'")

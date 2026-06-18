@@ -23,11 +23,10 @@ public class CustomUserDetailsService implements UserDetailsService {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new UsernameNotFoundException("User tidak ditemukan dengan email: " + email));
 
-        // Membungkus User kita menjadi format yang dipahami Spring Security
         return new org.springframework.security.core.userdetails.User(
                 user.getEmail(),
                 user.getPassword(),
-                new ArrayList<>() // Daftar role/hak akses (kosongkan dulu untuk sekarang)
+                new ArrayList<>() 
         );
     }
 }

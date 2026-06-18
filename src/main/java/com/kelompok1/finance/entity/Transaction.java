@@ -85,9 +85,6 @@ public class Transaction {
     public void setTransactionDate(LocalDate transactionDate) {
         this.transactionDate = transactionDate;
     }
-
-    
-
     
 }
 

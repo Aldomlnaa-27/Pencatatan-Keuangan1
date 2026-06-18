@@ -34,10 +34,7 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@Valid @RequestBody LoginRequestDTO request) {
-        // Minta tiket JWT dari Service
         String token = userService.loginUser(request.getEmail(), request.getPassword());
-            
-            // Kembalikan token ke Frontend
         return ResponseEntity.ok(new JwtResponseDTO(token));
     }
         

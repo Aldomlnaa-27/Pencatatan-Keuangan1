@@ -4,7 +4,6 @@ import jakarta.validation.constraints.NotBlank;
 
 public class CategoryRequestDTO {
 
-    // @NotBlank memastikan frontend tidak mengirim data kosong
     @NotBlank(message = "Nama kategori tidak boleh kosong")
     private String name;
 
@@ -26,7 +25,5 @@ public class CategoryRequestDTO {
     public void setType(String type) {
         this.type = type;
     }
-
-    // Ingat: Klik kanan -> Source Action -> Generate Getters and Setters
     
 }

@@ -5,7 +5,7 @@ import java.time.LocalDate;
 
 public class TransactionResponseDTO {
     private Long id;
-    private String categoryName; // Perhatikan: Kita hanya mengirim NAMA kategorinya saja, bukan seluruh tabel kategori
+    private String categoryName; 
     private String categoryType;
     private BigDecimal amount;
     private String description;
@@ -46,7 +46,4 @@ public class TransactionResponseDTO {
     public void setTransactionDate(LocalDate transactionDate) {
         this.transactionDate = transactionDate;
     }
-
-    // Ingat: Klik kanan -> Source Action -> Generate Getters and Setters
-    
 }

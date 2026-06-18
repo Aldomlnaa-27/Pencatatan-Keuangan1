@@ -9,8 +9,6 @@ public class TransactionRequestDTO {
 
     @NotNull(message = "ID Kategori harus diisi")
     private Long categoryId;
-
-    // Frontend cukup mengirim nominalnya, validasi nilai minus dilakukan di sini!
     @NotNull(message = "Jumlah uang harus diisi")
     @DecimalMin(value = "1.0", message = "Jumlah transaksi minimal Rp 1")
     private BigDecimal amount;
@@ -51,11 +49,4 @@ public class TransactionRequestDTO {
     public void setTransactionDate(LocalDate transactionDate) {
         this.transactionDate = transactionDate;
     }
-
-    // Kenapa userId tidak ada di sini?
-    // Karena ID mahasiswa akan kita ambil secara rahasia dan aman dari Token JWT nanti,
-    // BUKAN dari inputan frontend yang bisa dimanipulasi orang nakal.
-
-    // Ingat: Klik kanan -> Source Action -> Generate Getters and Setters
-    
 }

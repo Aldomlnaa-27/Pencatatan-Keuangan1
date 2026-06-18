@@ -24,7 +24,4 @@ public class DashboardSummaryDTO {
     public void setCurrentBalance(BigDecimal currentBalance) {
         this.currentBalance = currentBalance;
     }
-
-    // Ingat: Klik Kanan -> Source Action -> Generate Getters and Setters!
-    
 }

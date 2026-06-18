@@ -11,7 +11,7 @@ import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "users") //--> nama tabel database
+@Table(name = "users") // nama tabel database
 public class User {
     
     @Id
@@ -30,7 +30,6 @@ public class User {
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 
-    // Method ini otomatis mengisi tanggal saat user pertama kali mendaftar
     @PrePersist
     protected void onCreate() {
         this.createdAt = LocalDateTime.now();

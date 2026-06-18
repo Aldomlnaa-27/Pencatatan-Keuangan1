@@ -48,10 +48,10 @@ public class TransactionController {
         this.userRepository = userRepository;
     }
 
-    // Method bantuan super rahasia untuk mengambil User yang sedang login
+
     private User getAuthenticatedUser() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        String email = authentication.getName(); // Mengambil email dari dalam token JWT
+        String email = authentication.getName(); 
         
         return userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("Akses Ditolak: User tidak valid!"));
@@ -60,22 +60,17 @@ public class TransactionController {
     @PostMapping
     public ResponseEntity<TransactionResponseDTO> createTransaction(
             @Valid @RequestBody TransactionRequestDTO requestDTO) {
-
-        // 1. Ambil data user otomatis dari Token (TIDAK ADA LAGI HARDCODE 1L!)
         User currentUser = getAuthenticatedUser();
-
         Category category = categoryRepository.findById(requestDTO.getCategoryId())
                 .orElseThrow(() -> new RuntimeException("Kategori tidak ditemukan!"));
 
         Transaction transaction = new Transaction();
-        transaction.setUser(currentUser); // Set user dinamis
+        transaction.setUser(currentUser); 
         transaction.setCategory(category);
         transaction.setAmount(requestDTO.getAmount());
         transaction.setDescription(requestDTO.getDescription());
         transaction.setTransactionDate(requestDTO.getTransactionDate());
-
         Transaction savedTransaction = transactionService.createTransaction(transaction);
-
         TransactionResponseDTO responseDTO = new TransactionResponseDTO();
         responseDTO.setId(savedTransaction.getId());
         responseDTO.setCategoryName(category.getName());
@@ -89,9 +84,7 @@ public class TransactionController {
 
     @GetMapping("/summary")
     public ResponseEntity<DashboardSummaryDTO> getSummary() {
-        // Ambil ID dari user yang sedang login
         User currentUser = getAuthenticatedUser();
-        
         DashboardSummaryDTO summary = transactionService.getDashboardSummary(currentUser.getId());
         return ResponseEntity.ok(summary);
     }
@@ -100,17 +93,11 @@ public class TransactionController {
     public ResponseEntity<Map<String, Object>> getAllTransactions(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
-        
-        // 1. Ambil data user yang sedang login
+
         User currentUser = getAuthenticatedUser();
-        
-        // 2. Buat instruksi Paginasi (Minta halaman ke-X, ukuran Y, urutkan dari yang terbaru)
         Pageable paging = PageRequest.of(page, size, Sort.by("transactionDate").descending());
-        
-        // 3. Tarik data dari Service menggunakan instruksi Paginasi tadi
         Page<Transaction> pageTuts = transactionService.getTransactionsByUserId(currentUser.getId(), paging);
         
-        // 4. Ubah format dari Entity database ke DTO Frontend
         List<TransactionResponseDTO> responseDTOs = pageTuts.getContent().stream().map(tx -> {
             TransactionResponseDTO dto = new TransactionResponseDTO();
             dto.setId(tx.getId());
@@ -121,8 +108,7 @@ public class TransactionController {
             dto.setTransactionDate(tx.getTransactionDate());
             return dto;
         }).collect(Collectors.toList());
-
-        // 5. Bungkus data beserta metadata halamannya ke dalam Map
+        
         Map<String, Object> response = new HashMap<>();
         response.put("transactions", responseDTOs);
         response.put("currentPage", pageTuts.getNumber());

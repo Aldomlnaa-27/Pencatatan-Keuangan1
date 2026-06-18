@@ -32,17 +32,13 @@ public class SecurityConfig {
         http
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .csrf(AbstractHttpConfigurer::disable)
-            // Matikan session bawaan (karena kita pakai JWT yang sifatnya Stateless)
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                // Izinkan akses ke endpoint login dan register TANPA token
                 .requestMatchers("/api/auth/**").permitAll()
                 .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
-                // WAJIB pakai token untuk akses endpoint lainnya (termasuk transactions)
                 .anyRequest().authenticated()
             );
             
-        // Pasang JWT Filter KITA sebelum filter bawaan Spring Security
         http.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();

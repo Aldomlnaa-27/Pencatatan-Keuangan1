@@ -14,7 +14,7 @@ public class DataSeeder {
     @Bean
     public CommandLineRunner seedDatabase(UserRepository userRepository, CategoryRepository categoryRepository) {
         return args -> {
-            // 1. Cek dan Seed Data User
+            
             if (userRepository.count() == 0) {
                 User user = new User();
                 user.setUsername("latif");
@@ -24,7 +24,7 @@ public class DataSeeder {
                 System.out.println(" Data Seed: User default (ID 1) berhasil dibuat!");
             }
 
-            // 2. Cek dan Seed Data Kategori
+            
             if (categoryRepository.count() == 0) {
                 Category incomeCategory = new Category();
                 incomeCategory.setName("Uang Saku");

@@ -22,7 +22,4 @@ public class CategoryResponseDTO {
     public void setType(String type) {
         this.type = type;
     }
-
-    // Ingat: Klik kanan -> Source Action -> Generate Getters and Setters
-    
 }
