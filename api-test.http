@@ -70,26 +70,26 @@ POST http://localhost:8080/api/auth/login
 Content-Type: application/json
 
 {
-  "email": "asep@contoh.com",
-  "password": "passwordkuat123"
+  "email": "kelompok1test12@contoh.com",
+  "password": "kelompok1malamtest12"
 }
 
 ### Cek Semua Riwayat Transaksi dengan token
 GET http://localhost:8080/api/transactions
-Authorization: Bearer <"ganti toke tiap login dan ambil token jwt">
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJrZWxvbXBvazF0ZXN0MTJAY29udG9oLmNvbSIsImlhdCI6MTc4MTc5NzMzMSwiZXhwIjoxNzgxODgzNzMxfQ.gp7Et6RbpJbZdGz8IDZ8gMUs1Vp0K-lHQ5AMk7ffnE4
 
 ### Bikin Transaksi Baru dengan token
 POST http://localhost:8080/api/transactions
 Content-Type: application/json
-Authorization: Bearer <"ganti toke tiap login dan ambil token jwt">
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJrZWxvbXBvazF0ZXN0MTJAY29udG9oLmNvbSIsImlhdCI6MTc4MTc5NzMzMSwiZXhwIjoxNzgxODgzNzMxfQ.gp7Et6RbpJbZdGz8IDZ8gMUs1Vp0K-lHQ5AMk7ffnE4
 
 {
   "categoryId": 2, 
-  "amount": 62000.00,
-  "description": "Uang Main",
-  "transactionDate": "2026-06-16"
+  "amount": 45000.00,
+  "description": "Uang Main tadi Sore",
+  "transactionDate": "2026-06-17"
 }
 
 ### Ambil Halaman Pertama 
 GET http://localhost:8080/api/transactions?page=0&size=2
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhc2VwQGNvbnRvaC5jb20iLCJpYXQiOjE3ODE2MTI1MjgsImV4cCI6MTc4MTY5ODkyOH0.sMQ9PVa_4yPdUfbSPjRF51d-V6ugkteDsknY1-fjpxo
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJrZWxvbXBvazF0ZXN0MTJAY29udG9oLmNvbSIsImlhdCI6MTc4MTc5NzMzMSwiZXhwIjoxNzgxODgzNzMxfQ.gp7Et6RbpJbZdGz8IDZ8gMUs1Vp0K-lHQ5AMk7ffnE4
