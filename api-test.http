@@ -1,4 +1,4 @@
-###  Bikin Kategori Baru (Opsional, karena sudah ada Seeder)
+###  Bikin Kategori Baru 
 POST http://localhost:8080/api/categories
 Content-Type: application/json
 
@@ -35,9 +35,9 @@ POST http://localhost:8080/api/auth/register
 Content-Type: application/json
 
 {
-  "username": "asep_backend_dev",
-  "email": "asep@contoh.com",
-  "password": "passwordkuat123"
+  "username": "kelompok1test12",
+  "email": "kelompok1test12@contoh.com",
+  "password": "kelompok1malamtest12"
 }
 
 ###  Cek Total Saldo
@@ -52,8 +52,8 @@ POST http://localhost:8080/api/auth/login
 Content-Type: application/json
 
 {
-  "email": "asep@contoh.com",
-  "password": "passwordkuat123"
+  "email": "kelompok1test12@contoh.com",
+  "password": "kelompok1malamtest12"
 }
 
 ### Uji Coba Login (Password Salah)
@@ -61,11 +61,11 @@ POST http://localhost:8080/api/auth/login
 Content-Type: application/json
 
 {
-  "email": "asep@contoh.com",
+  "email": "kelompok1test@contoh.com",
   "password": "passwordngasal12"
 }
 
-### Ambil Tiket JWT
+### Ambil  JWT
 POST http://localhost:8080/api/auth/login
 Content-Type: application/json
 
@@ -74,11 +74,11 @@ Content-Type: application/json
   "password": "passwordkuat123"
 }
 
-### Cek Semua Riwayat Transaksi (Dengan Token)
+### Cek Semua Riwayat Transaksi dengan token
 GET http://localhost:8080/api/transactions
 Authorization: Bearer <"ganti toke tiap login dan ambil token jwt">
 
-### Bikin Transaksi Baru (Dengan Token)
+### Bikin Transaksi Baru dengan token
 POST http://localhost:8080/api/transactions
 Content-Type: application/json
 Authorization: Bearer <"ganti toke tiap login dan ambil token jwt">
@@ -90,6 +90,6 @@ Authorization: Bearer <"ganti toke tiap login dan ambil token jwt">
   "transactionDate": "2026-06-16"
 }
 
-### Ambil Halaman Pertama (isinya maksimal 2 data saja)
+### Ambil Halaman Pertama 
 GET http://localhost:8080/api/transactions?page=0&size=2
 Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhc2VwQGNvbnRvaC5jb20iLCJpYXQiOjE3ODE2MTI1MjgsImV4cCI6MTc4MTY5ODkyOH0.sMQ9PVa_4yPdUfbSPjRF51d-V6ugkteDsknY1-fjpxo
