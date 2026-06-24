@@ -1,95 +1,63 @@
-###  Bikin Kategori Baru 
-POST http://localhost:8080/api/categories
+  ### Variabel utama
+@baseUrl = http://localhost:8080/api
+@token = eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkaWFuQGRlbW8uY29tIiwiaWF0IjoxNzgyMTk3NDI3LCJleHAiOjE3ODIyODM4Mjd9.tFM8HOtRJeei5nIKlpjbVGGrOaOj2oei_ipm3AVxz2o
+
+### 1. AUTENTIKASI PENGGUNA
+
+### 1a. Register pengguna baru
+POST {{baseUrl}}/auth/register
 Content-Type: application/json
 
 {
-  "name": "Makan Siang",
+  "email" : "dian@demo.com",
+  "password" : "rahasia123#",
+  "username" : "dian"
+}
+
+### 1b. login dengan token jwt
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email" : "dian@demo.com",
+  "password" : "rahasia123#"
+}
+
+
+### 2. MANAJEMEN KATEGORI DAN TRANSASKSI
+
+### 2a. buat kategori baru/pemasukan
+POST {{baseUrl}}/categories
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name" : "Part Time",
+  "type" : "INCOME"
+}
+
+### 2b. buat kategori pengeluaran
+POST {{baseUrl}}/categories
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name":"Kopi",
   "type": "EXPENSE"
 }
 
-###  Bikin Transaksi Baru (Pengeluaran)
-POST http://localhost:8080/api/transactions
+### 2c. Catat Transaksi Baru
+POST {{baseUrl}}/transactions
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
-  "categoryId": 2, 
-  "amount": 25000.00,
-  "description": "Beli ayam geprek di sekitar kampus",
-  "transactionDate": "2026-06-14"
+  "amount" : 1000000,
+  "categoryId" : 1,
+  "description" : "Gaji Freelance Desain",
+  "transactionDate" : "2026-06-24"
 }
 
-###. Bikin Transaksi Baru (Pemasukan untuk test matematika)
-POST http://localhost:8080/api/transactions
-Content-Type: application/json
-
-{
-  "categoryId": 1, 
-  "amount": 100000.00,
-  "description": "Transferan uang saku bulanan",
-  "transactionDate": "2026-06-15"
-}
-
-
-### Registrasi User Baru
-POST http://localhost:8080/api/auth/register
-Content-Type: application/json
-
-{
-  "username": "kelompok1test12",
-  "email": "kelompok1test12@contoh.com",
-  "password": "kelompok1malamtest12"
-}
-
-###  Cek Total Saldo
-GET http://localhost:8080/api/transactions/summary
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhc2VwQGNvbnRvaC5jb20iLCJpYXQiOjE3ODE1NDUzODAsImV4cCI6MTc4MTYzMTc4MH0.OIY1l9cAOl9NstTX9k-HpUIqo8pbZaUhWVbVH1dEUSw
-
-###  Cek Semua Riwayat Transaksi
-GET http://localhost:8080/api/transactions
-
-### Uji Coba Login (Berhasil)
-POST http://localhost:8080/api/auth/login
-Content-Type: application/json
-
-{
-  "email": "kelompok1test12@contoh.com",
-  "password": "kelompok1malamtest12"
-}
-
-### Uji Coba Login (Password Salah)
-POST http://localhost:8080/api/auth/login
-Content-Type: application/json
-
-{
-  "email": "kelompok1test@contoh.com",
-  "password": "passwordngasal12"
-}
-
-### Ambil  JWT
-POST http://localhost:8080/api/auth/login
-Content-Type: application/json
-
-{
-  "email": "kelompok1test12@contoh.com",
-  "password": "kelompok1malamtest12"
-}
-
-### Cek Semua Riwayat Transaksi dengan token
-GET http://localhost:8080/api/transactions
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJrZWxvbXBvazF0ZXN0MTJAY29udG9oLmNvbSIsImlhdCI6MTc4MTc5NzMzMSwiZXhwIjoxNzgxODgzNzMxfQ.gp7Et6RbpJbZdGz8IDZ8gMUs1Vp0K-lHQ5AMk7ffnE4
-
-### Bikin Transaksi Baru dengan token
-POST http://localhost:8080/api/transactions
-Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJrZWxvbXBvazF0ZXN0MTJAY29udG9oLmNvbSIsImlhdCI6MTc4MTc5NzMzMSwiZXhwIjoxNzgxODgzNzMxfQ.gp7Et6RbpJbZdGz8IDZ8gMUs1Vp0K-lHQ5AMk7ffnE4
-
-{
-  "categoryId": 2, 
-  "amount": 45000.00,
-  "description": "Uang Main tadi Sore",
-  "transactionDate": "2026-06-17"
-}
-
-### Ambil Halaman Pertama 
-GET http://localhost:8080/api/transactions?page=0&size=2
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJrZWxvbXBvazF0ZXN0MTJAY29udG9oLmNvbSIsImlhdCI6MTc4MTc5NzMzMSwiZXhwIjoxNzgxODgzNzMxfQ.gp7Et6RbpJbZdGz8IDZ8gMUs1Vp0K-lHQ5AMk7ffnE4
+### 2d. Lihat semua riwayat transaksi
+GET {{baseUrl}}/transactions
+Authorization: Bearer {{token}}
